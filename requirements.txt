@@ -6,6 +6,6 @@ langchain-text-splitters
 langchain-groq
 langchain-google-genai
 sentence-transformers
-chromadb
+faiss-cpu
 pypdf
 python-dotenv
