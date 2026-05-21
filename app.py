@@ -11,7 +11,8 @@ import tempfile
 import os
 
 # ---- API KEY ----
-os.environ["GROQ_API_KEY"] = os.getenv("GROQ_API_KEY", "your_groq_key_here")
+GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
+llm = ChatGroq(model="llama-3.1-8b-instant", api_key=GROQ_API_KEY, temperature=0.3)
 
 # ---- PAGE CONFIG ----
 st.set_page_config(page_title="RAG Document Chatbot", page_icon="🤖", layout="wide")
