@@ -12,7 +12,7 @@ import os
 
 # ---- API KEY ----
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
-llm = ChatGroq(model="llama-3.1-8b-instant", api_key=GROQ_API_KEY, temperature=0.3)
+llm = ChatGroq(model="openai/gpt-oss-20b", api_key=GROQ_API_KEY, temperature=0.3)
 
 # ---- PAGE CONFIG ----
 st.set_page_config(page_title="RAG Document Chatbot", page_icon="🤖", layout="wide")
@@ -29,8 +29,8 @@ with st.sidebar:
     st.markdown("**Built with:**")
     st.markdown("- LangChain")
     st.markdown("- HuggingFace Embeddings")
-    st.markdown("- ChromaDB")
-    st.markdown("- Groq LLaMA3")
+    st.markdown("- FAISS")
+    st.markdown("- Groq (OpenAI GPT-OSS)")
     st.markdown("- Streamlit")
 
 # ---- MAIN ----
@@ -63,7 +63,7 @@ if uploaded_file is not None and st.session_state.chain is None:
         vectorstore = FAISS.from_documents(chunks, embeddings)
         retriever = vectorstore.as_retriever(search_kwargs={"k": 3})
 
-        llm = ChatGroq(model="llama-3.1-8b-instant", temperature=0.3)
+        llm = ChatGroq(model="openai/gpt-oss-20b", temperature=0.3)
 
         prompt = ChatPromptTemplate.from_template("""
         Answer the question based only on the following context:
